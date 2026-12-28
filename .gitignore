@@ -1,0 +1,33 @@
+# Environment variables
+.env
+
+# Node
+node_modules/
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Tool folders
+.freebuff/
+
+# Archive copy of frontend
+frontend.zip
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Test artifacts
+test_*.md
+test_output.md
+
+# Desktop app build output
+desktop/dist/
+desktop/.electron-builder/
+dist/

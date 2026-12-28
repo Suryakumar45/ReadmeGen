@@ -1,0 +1,3 @@
+cd C:\Users\Surya\OneDrive\Desktop\minorproject\desktop
+npm install
+npm start
