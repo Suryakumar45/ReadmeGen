@@ -419,11 +419,16 @@ const MarkdownRenderer = (function () {
        Load-balancing mirrors.
        The trophy and activity-graph hosts are free-tier Vercel
        deployments that periodically return 402 and blank the image.
+       The stats and top-languages host is the maintained successor of
+       github-readme-stats, and the original host is paused (503).
        The generated Markdown stays pinned to the canonical host; the
-       preview walks these mirrors (published by the upstream projects
-       for exactly this purpose) before declaring the widget broken.
+       preview walks these mirrors before declaring the widget broken.
        -------------------------------------------------------- */
     const IMAGE_MIRRORS = {
+        'github-stats-extended.vercel.app': [
+            'https://github-readme-stats-fast.vercel.app',
+            'https://gitshine.com',
+        ],
         'github-profile-trophy-dun.vercel.app': [
             'https://github-profile-trophy-orcin-eta.vercel.app',
             'https://github-profile-trophy-unserori.vercel.app',

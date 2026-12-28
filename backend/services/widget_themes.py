@@ -598,7 +598,8 @@ def stats_url(username: str, r: dict) -> str:
         pairs.append(["count_private", "true"])
     if r["hide"]:
         pairs.append(["hide", ",".join(r["hide"])])
-    return "https://github-readme-stats.vercel.app/api?" + q(pairs)
+    # The original host is paused (503); use the maintained drop-in successor.
+    return "https://github-stats-extended.vercel.app/api?" + q(pairs)
 
 
 def languages_url(username: str, r: dict) -> str:
@@ -617,7 +618,7 @@ def languages_url(username: str, r: dict) -> str:
             pairs.append(["hide_border", "true"])
     if r["icon"] and r["icon"]["emoji"]:
         pairs.append(["custom_title", r["icon"]["emoji"] + " Top Languages"])
-    return "https://github-readme-stats.vercel.app/api/top-langs/?" + q(pairs)
+    return "https://github-stats-extended.vercel.app/api/top-langs/?" + q(pairs)
 
 
 def streak_url(username: str, r: dict) -> str:
@@ -663,7 +664,7 @@ def trophies_url(username: str, r: dict) -> str:
             ["border_color", url_hex(colors["border"], "#30363d")],
             ["accent_color", url_hex(colors["accent"], "#58a6ff")],
         ]
-    return "https://github-profile-trophy.vercel.app/?" + q(pairs)
+    return "https://github-profile-trophy-dun.vercel.app/?" + q(pairs)
 
 
 def visitors_url(username: str, r: dict) -> str:
@@ -699,7 +700,7 @@ def graph_url(username: str, r: dict) -> str:
         ["area_color", point],
         ["hide_border", hide_border],
     ]
-    return "https://github-readme-activity-graph.vercel.app/graph?" + q(pairs)
+    return "https://gh-readme-activity-graph.vercel.app/graph?" + q(pairs)
 
 
 def build(username: str, gh, raw_cfgs, palette) -> dict:

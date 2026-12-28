@@ -576,7 +576,11 @@ const WidgetThemes = (function () {
         if (r.lifetimeCommits) pairs.push(['include_all_commits', 'true']);
         if (r.privateCommits) pairs.push(['count_private', 'true']);
         if (r.hide && r.hide.length) pairs.push(['hide', r.hide.join(',')]);
-        return 'https://github-readme-stats.vercel.app/api?' + q(pairs);
+        /* The original public instance (github-readme-stats.vercel.app) is
+           paused and answers 503 DEPLOYMENT_PAUSED, so the stats card now
+           points at the maintained drop-in successor, GitHub Stats Extended.
+           It accepts the same paths and parameters. */
+        return 'https://github-stats-extended.vercel.app/api?' + q(pairs);
     }
 
     function languagesUrl(username, r) {
@@ -593,7 +597,9 @@ const WidgetThemes = (function () {
             if (!r.border) pairs.push(['hide_border', 'true']);
         }
         if (r.icon && r.icon.emoji) pairs.push(['custom_title', r.icon.emoji + ' Top Languages']);
-        return 'https://github-readme-stats.vercel.app/api/top-langs/?' + q(pairs);
+        /* Same successor host as statsUrl; the /api/top-langs/ route is the
+           drop-in replacement for github-readme-stats. */
+        return 'https://github-stats-extended.vercel.app/api/top-langs/?' + q(pairs);
     }
 
     function streakUrl(username, r) {
