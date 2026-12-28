@@ -24,14 +24,20 @@ Supabase.
 You need [Node.js](https://nodejs.org/) installed. No `npm install` is needed for
 the website.
 
-1. Start the bundled static server from the project root:
+1. Set up the login database once. In your Supabase project, open
+   **SQL Editor**, start a new query, paste the contents of
+   [`supabase/sql/setup.sql`](supabase/sql/setup.sql), and press **Run**.
+   This creates the `users` table and the `register_user` and `login_user`
+   functions that login and registration call. Login does not work until you
+   do this step.
+2. Start the bundled static server from the project root:
 
    ```bash
    node serve.js
    ```
 
-2. Open <http://localhost:5500/index.html> in your browser.
-3. Register a test account, log in, and the README builder opens.
+3. Open <http://localhost:5500/index.html> in your browser.
+4. Register a test account, log in, and the README builder opens.
 
 Any static file server works too, for example `python -m http.server 5500` run
 from the `frontend` folder.
@@ -57,5 +63,5 @@ serve.js    Small static server for the frontend
 
 ## More details
 
-See the files in `supabase/sql/` for the one-time database setup, and
-`backend/` for the optional API.
+The older, full README is kept in [`docs/README-full.md`](docs/README-full.md).
+It has the database setup details, the full project tree, and the testing steps.
