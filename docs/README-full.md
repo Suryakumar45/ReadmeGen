@@ -59,10 +59,10 @@ failing silently.
 ```
 minorproject/
 ├── frontend/
-│   ├── index.html            # Login page — the first screen of the app
+│   ├── index.html            # Login page
 │   ├── register.html         # Registration page
 │   ├── builder.html          # README builder (the dashboard, login required)
-│   ├── landing.html          # Landing page
+│   ├── landing.html          # Landing page — the first screen when the project runs
 │   ├── css/
 │   │   ├── themes.css        # Colour theme tokens
 │   │   ├── landing.css       # Landing page
@@ -100,9 +100,11 @@ minorproject/
 
 The project is plain static files, so any static file server works.
 
-**The app always starts on the login page.** `index.html` is the login page, so
-opening the folder root (or `index.html`) shows the login form. A successful
-login opens the builder; a failed one shows the reason on the page.
+**The app starts on the landing page.** `serve.js` maps the root URL `/` to
+`landing.html`, so opening the server address shows the landing page first.
+The **Create README** button opens the login page (`index.html`), which is also
+served directly at `/index.html`. A successful login opens the builder; a
+failed one shows the reason on the page.
 
 ### Option 1 — The bundled server (easiest)
 
@@ -110,14 +112,15 @@ login opens the builder; a failed one shows the reason on the page.
 node serve.js
 ```
 
-Then open <http://localhost:5500/index.html>. Use `node serve.js 8080` for a
-different port.
+Then open <http://127.0.0.1:5500/landing.html> (or <http://127.0.0.1:5500/>,
+which serves the same landing page). The server prints the landing page address
+when it starts. Use `node serve.js 8080` for a different port.
 
 ### Option 2 — VS Code Live Server
 
 1. Open the `frontend` folder in VS Code.
-2. Right-click `index.html` → **Open with Live Server**.
-3. The browser opens at `http://127.0.0.1:5500/index.html`.
+2. Right-click `landing.html` → **Open with Live Server**.
+3. The browser opens at `http://127.0.0.1:5500/landing.html`.
 
 ### Option 3 — Python's built-in server
 
@@ -126,7 +129,7 @@ cd frontend
 python -m http.server 5500
 ```
 
-Then open <http://localhost:5500/index.html>.
+Then open <http://127.0.0.1:5500/landing.html>.
 
 > Opening the files directly with `file://` also works, but a local server is
 > more reliable across browsers.
@@ -173,7 +176,9 @@ connection to log in.
 
 ## How to Test
 
-1. **Open the app** — the login page (`index.html`) appears first.
+1. **Open the app** — with `node serve.js`, the landing page (`landing.html`)
+   appears first; press **Create README** to reach the login page
+   (`index.html`). The desktop app opens the login page directly.
 2. **Register** — open `register.html`, fill in email + password + confirm
    password, press **Create Account**. You are sent to the login page.
 3. **Duplicate email** — register the same email again: *"An account with this

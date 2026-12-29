@@ -36,8 +36,10 @@ the website.
    node serve.js
    ```
 
-3. Open <http://localhost:5500/index.html> in your browser.
-4. Register a test account, log in, and the README builder opens.
+3. Open <http://127.0.0.1:5500/landing.html> in your browser. The root
+   address <http://127.0.0.1:5500/> opens the same landing page first.
+4. Press **Create README** to open the login page (`index.html`). Register a
+   test account, log in, and the README builder opens.
 
 Any static file server works too, for example `python -m http.server 5500` run
 from the `frontend` folder.
