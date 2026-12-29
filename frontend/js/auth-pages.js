@@ -39,11 +39,9 @@
         });
     }
 
-    /* ---------- Already signed in? ---------- */
-    if (Auth.isSignedIn()) {
-        window.location.replace('builder.html');
-        return;
-    }
+    /* The login page always stays on index.html, even when a session
+       already exists. The user logs in again from here or opens the
+       builder from this page. */
 
     /* ---------- Login ---------- */
     var loginForm = document.getElementById('login-form');

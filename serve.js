@@ -5,7 +5,7 @@
    to hand them to the browser. This does that and nothing else.
 
    Usage:
-       node serve.js            -> http://localhost:5500/index.html
+       node serve.js            -> http://127.0.0.1:5500/landing.html
        node serve.js 8080       -> a different port
    ============================================================ */
 
@@ -33,7 +33,7 @@ const TYPES = {
 
 http.createServer((req, res) => {
     let urlPath = decodeURIComponent(req.url.split('?')[0]);
-    if (urlPath === '/') urlPath = '/index.html';
+    if (urlPath === '/') urlPath = '/landing.html';
 
     const file = path.join(ROOT, urlPath);
     if (!path.resolve(file).startsWith(path.resolve(ROOT))) {
@@ -52,6 +52,6 @@ http.createServer((req, res) => {
     });
 }).listen(PORT, '127.0.0.1', () => {
     console.log('README Generator is running');
-    console.log('  ->  http://localhost:' + PORT + '/index.html');
-    console.log('  (the login page)   press Ctrl+C to stop');
+    console.log('  ->  http://127.0.0.1:' + PORT + '/landing.html');
+    console.log('  (the landing page) press Ctrl+C to stop');
 });
