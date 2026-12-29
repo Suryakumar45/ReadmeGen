@@ -13,7 +13,7 @@
 
 const ThemeProvider = (function () {
     const STORAGE_KEY = 'readme_generator_theme';
-    const DEFAULT_THEME = 'midnight';
+    const DEFAULT_THEME = 'rose';
     const EVENT = 'themechange';
 
     /* icon-N = colour of the 11 sidebar section icons.
@@ -465,7 +465,7 @@ const ThemeSwitcher = (function () {
 
         root.querySelector('#theme-reset').addEventListener('click', (e) => {
             e.stopPropagation();
-            ThemeProvider.set('midnight');
+            ThemeProvider.set('rose');
             renderOptions();
         });
 
